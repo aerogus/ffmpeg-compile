@@ -14,6 +14,7 @@ set -euo pipefail
 # - libfreetype (pour drawtext)
 # - libfontconfig (fallback font par défaut)
 # - libflite (WIP) (text 2 speech) darwin only
+# - vaapi (WIP)
 ##
 
 ABS_PATH="$( cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd )"
@@ -133,6 +134,12 @@ if [[ $ENABLE_SRT -eq 1 ]]; then
   enableSrt
 else
   disableSrt
+fi
+
+if [[ $ENABLE_VAAPI -eq 1 ]]; then
+  enableVaapi
+else
+  disableVaapi
 fi
 
 installFfmpeg

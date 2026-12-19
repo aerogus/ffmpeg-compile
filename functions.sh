@@ -305,6 +305,18 @@ disableSrt()
     FFMPEG_ENABLE="${FFMPEG_ENABLE} --disable-libsrt"
 }
 
+enableVaapi()
+{
+    echo "  - enableVaapi"
+    FFMPEG_ENABLE="${FFMPEG_ENABLE} --enable-vaapi"
+}
+
+disableVaapi()
+{
+    echo "  - disableVaapi"
+    FFMPEG_ENABLE="${FFMPEG_ENABLE} --disable-vaapi"
+}
+
 ##
 # libSDL2 nécessaire pour compiler ffplay
 #

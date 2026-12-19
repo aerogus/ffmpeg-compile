@@ -14,6 +14,7 @@ export ENABLE_FLITE=0
 export ENABLE_FFPLAY=0
 export ENABLE_WHISPER=0
 export ENABLE_SRT=0
+export ENABLE_VAAPI=0
 
 export VERSION_SDL2="2.30.7"    # https://www.libsdl.org/release/
 export VERSION_NASM="2.16.03"   # https://www.nasm.us/pub/nasm/releasebuilds/ (2.16.01 max pour Alma9)
