@@ -142,6 +142,12 @@ else
   disableVaapi
 fi
 
+if [[ $ENABLE_VULKAN -eq 1 ]]; then
+  enableVulkan
+else
+  disableVulkan
+fi
+
 installFfmpeg
 
 echo "FIN"

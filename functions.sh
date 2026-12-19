@@ -308,13 +308,35 @@ disableSrt()
 enableVaapi()
 {
     echo "  - enableVaapi"
-    FFMPEG_ENABLE="${FFMPEG_ENABLE} --enable-vaapi"
+    if [[ "$OS" == "almalinux" ]] || [[ "$OS" == "redhat" ]]; then
+        dnf -y install dnf-plugins-core epel-release
+        dnf config-manager --set-enabled crb
+        dnf -y install libva-devel libdrm-devel
+    elif [[ "$OS" == "debian" ]]; then
+        apt -y install libva-dev libdrm-dev
+    fi
+    FFMPEG_ENABLE="${FFMPEG_ENABLE} --enable-vaapi --enable-libdrm"
 }
 
 disableVaapi()
 {
-    echo "  - disableVaapi"
+    echo "  - enableVaapi"
     FFMPEG_ENABLE="${FFMPEG_ENABLE} --disable-vaapi"
+}
+
+enableVulkan()
+{
+    echo "  - enableVulkan"
+    if [[ "$OS" == "almalinux" ]] || [[ "$OS" == "redhat" ]]; then
+        dnf -y install mesa-vulkan-drivers vulkan-headers vulkan-loader-devel
+    fi
+   FFMPEG_ENABLE="${FFMPEG_ENABLE} --enable-vulkan"
+}
+
+disableVulkan()
+{
+    echo "  - enableVulkan"
+    FFMPEG_ENABLE="${FFMPEG_ENABLE} --disable-vulkan"
 }
 
 ##
