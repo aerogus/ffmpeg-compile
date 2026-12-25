@@ -47,7 +47,7 @@ Compilation dans un conteneur `Docker`. On récupère les binaires statiques dan
 docker run --rm --mount type=bind,source=$(pwd),target=/app -w /app -it debian:13.7 ./run.sh
 ```
 
-## AlmaLinux 10.2
+## AlmaLinux 10.3
 
 Prérequis `docker` activé (sauf si compilation dans l'environnement cible).
 
@@ -62,4 +62,3 @@ docker run --rm --mount type=bind,source=$(pwd),target=/app -w /app -it almalinu
 - https://trac.ffmpeg.org/wiki/CompilationGuide/Generic
 - https://trac.ffmpeg.org/wiki/CompilationGuide/macOS
 - https://trac.ffmpeg.org/wiki/CompilationGuide/Ubuntu
-- https://trac.ffmpeg.org/wiki/CompilationGuide/Centos

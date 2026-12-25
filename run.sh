@@ -48,9 +48,8 @@ export FFMPEG_ENABLE="--enable-gpl --enable-nonfree"
 echo "- Création des répertoires de travail"
 mkBaseDirs
 
-#echo "- Mise à jour globale du système"
-# nécessaire si environnement docker
-#systemUpdate
+echo "- Mise à jour globale du système (uniquement si environnement docker)"
+systemUpdate
 
 echo "- Installation des dépendances générales"
 installDependencies

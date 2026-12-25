@@ -384,7 +384,7 @@ installLibX264()
         apt -y install libx264-dev
         return
     elif [[ "$OS" == "almalinux" ]]; then
-        dnf install -y https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-$(rpm -E %rhel).noarch.rpm
+        dnf install -y "https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-$(rpm -E %rhel).noarch.rpm"
         dnf install -y x264-devel
         return
     else
@@ -447,13 +447,22 @@ installLibVpx()
     elif [[ "$OS" == "debian" ]]; then
         apt-get install -y libvpx-dev
     else
-        git -C libvpx pull 2> /dev/null || git clone --depth 1 https://chromium.googlesource.com/webm/libvpx.git && \
-        cd libvpx && \
-        PATH="$BIN_PATH:$PATH" ./configure --prefix="$BUILD_PATH" --disable-examples --disable-unit-tests --enable-vp9-highbitdepth --as=yasm && \
-        PATH="$BIN_PATH:$PATH" make -j "${CPU_COUNT}" && \
-        make install
-        #echo "LibVpx non implémenté pour cet OS"
-        #exit 1
+        if [[ ! -d "libvpx" ]]; then
+            echo "  - Téléchargement libvpx"
+            git clone --depth 1 https://chromium.googlesource.com/webm/libvpx.git
+        else
+            echo "  - libvpx déjà téléchargé"
+        fi
+
+        if [[ ! -f "$BUILD_PATH/lib/libvpx.a" ]]; then
+            echo "  - Compilation libvpx"
+            cd libvpx && \
+            PATH="$BIN_PATH:$PATH" ./configure --prefix="$BUILD_PATH" --disable-examples --disable-unit-tests --enable-vp9-highbitdepth --as=yasm && \
+            PATH="$BIN_PATH:$PATH" make -j "${CPU_COUNT}" && \
+            make install
+        else
+            echo "  - libvpx déjà compilé"
+        fi
     fi
 }
 
@@ -556,9 +565,7 @@ installFribidi()
 
     # which pour autogen.sh de fribidi
     if [[ "$OS" == "almalinux" ]] || [[ "$OS" == "redhat" ]] || [[ "$OS" == "centos" ]]; then
-        yum -y install which
-    elif [[ "$OS" == "debian" ]]; then
-        apt -y install which
+        dnf -y install which
     fi
 
     if [[ ! -d "fribidi-$VERSION_FRIBIDI" ]]; then
