@@ -15,8 +15,8 @@ detectOs()
     elif [[ $(uname) == "Darwin" ]]; then
         OS_DETECT="darwin"
     else
-        echo "OS non détecté"
-        exit
+        echo "OS non détecté" >&2
+        return 1
     fi
 
     echo "$OS_DETECT"
@@ -31,7 +31,8 @@ cpuCount()
     elif [[ "$OS" == "darwin" ]]; then
         CPU_DETECT=$(sysctl -n hw.logicalcpu)
     else
-        CPU_DETECT=-1
+        echo "Nombre de CPU non détecté" >&2
+        return 1
     fi
 
     echo "$CPU_DETECT"
@@ -283,9 +284,7 @@ installSrt()
         git clone --depth 1 https://github.com/Haivision/srt.git
         echo "    - Téléchargement libsrt"
     else
-        cd srt
-        git pull
-        cd ..
+        cd srt && git pull && cd ..
     fi
 
     if [[ ! -f "$BUILD_PATH/lib64/libsrt.a" ]]; then
@@ -353,7 +352,7 @@ installLibSDL2()
         echo "  - Téléchargement libSDL2"
         curl -O -L "http://www.libsdl.org/release/SDL2-${VERSION_SDL2}.tar.gz" && \
         tar fvxz "SDL2-${VERSION_SDL2}.tar.gz" && \
-        rm tar fvxz "SDL2-${VERSION_SDL2}.tar.gz"
+        rm "SDL2-${VERSION_SDL2}.tar.gz"
     else
         echo "  - libSDL2 déjà téléchargé"
     fi
@@ -399,7 +398,7 @@ installLibX264()
         if [[ ! -f "${BIN_PATH}/x264" ]]; then
             echo "  - Compilation x264"
             cd x264 && \
-            PATH="$BIN_PATH:$PATH" PKG_CONFIG_PATH="$BUILD_PATH/lib/pkgconfig" ./configure --prefix="$BUILD_PATH" --bindir="$BIN_PATH" --enable-static
+            PATH="$BIN_PATH:$PATH" PKG_CONFIG_PATH="$BUILD_PATH/lib/pkgconfig" ./configure --prefix="$BUILD_PATH" --bindir="$BIN_PATH" --enable-static && \
             PATH="$BIN_PATH:$PATH" make -j "${CPU_COUNT}" && \
             make install
         else
@@ -445,7 +444,7 @@ installLibVpx()
     if [[ "$OS" == "darwin" ]]; then
         brew install libvpx
     elif [[ "$OS" == "debian" ]]; then
-        apt-get install libvpx-dev
+        apt-get install -y libvpx-dev
     else
         git -C libvpx pull 2> /dev/null || git clone --depth 1 https://chromium.googlesource.com/webm/libvpx.git && \
         cd libvpx && \
