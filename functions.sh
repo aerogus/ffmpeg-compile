@@ -421,6 +421,10 @@ installLibX265()
     elif [[ "$OS" == "debian" ]]; then
         apt -y install libx265-dev libnuma-dev
         return
+    elif [[ "$OS" == "almalinux" ]]; then
+        dnf install -y "https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-$(rpm -E %rhel).noarch.rpm"
+        dnf install -y x265-devel
+        return
     else
         # On force le retéléchargement et la recompilation de la bibliothèque x265 avec la version spécifiée
         if [[ -d "x265" ]]; then
