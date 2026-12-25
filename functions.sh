@@ -82,7 +82,7 @@ installDependencies()
     if [[ "$OS" == "debian" ]]; then
         apt -y install curl bzip2 autoconf automake g++ cmake libtool pkg-config git-core
     elif [[ "$OS" == "almalinux" ]] || [[ "$OS" == "redhat" ]]; then
-        dnf -y install autoconf automake bzip2 bzip2-devel cmake gcc gcc-c++ git libtool make pkgconfig zlib-devel file
+        dnf -y install autoconf automake bzip2 bzip2-devel cmake gcc gcc-c++ git libtool make pkgconfig zlib-devel file diffutils
     elif [[ "$OS" == "centos" ]]; then
         # file pour ? optionnel ?
         # bzip2 pour décompresser les archives .tar.bz2
@@ -710,7 +710,7 @@ installFfmpeg()
 
     echo "  - Compilation ffmpeg $VERSION_FFMPEG"
     cd "ffmpeg-$VERSION_FFMPEG" && \
-    PATH="$BIN_PATH:$PATH" PKG_CONFIG_PATH="$BUILD_PATH/lib/pkgconfig:$BUILD_PATH/lib64/pkgconfig::/usr/lib64/pkgconfig" ./configure \
+    PATH="$BIN_PATH:$PATH" PKG_CONFIG_PATH="$BUILD_PATH/lib/pkgconfig:$BUILD_PATH/lib64/pkgconfig:/usr/lib64/pkgconfig" ./configure \
     --prefix="$BUILD_PATH" \
     --pkg-config-flags="--static" \
     --extra-cflags="-I$BUILD_PATH/include" \
