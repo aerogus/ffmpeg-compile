@@ -423,7 +423,7 @@ installLibX265()
         return
     elif [[ "$OS" == "almalinux" ]]; then
         dnf install -y "https://mirrors.rpmfusion.org/free/el/rpmfusion-free-release-$(rpm -E %rhel).noarch.rpm"
-        dnf install -y x265-devel
+        dnf install -y x265-devel numactl-devel
         return
     else
         # On force le retéléchargement et la recompilation de la bibliothèque x265 avec la version spécifiée
@@ -710,7 +710,7 @@ installFfmpeg()
 
     echo "  - Compilation ffmpeg $VERSION_FFMPEG"
     cd "ffmpeg-$VERSION_FFMPEG" && \
-    PATH="$BIN_PATH:$PATH" PKG_CONFIG_PATH="$BUILD_PATH/lib/pkgconfig:$BUILD_PATH/lib64/pkgconfig" ./configure \
+    PATH="$BIN_PATH:$PATH" PKG_CONFIG_PATH="$BUILD_PATH/lib/pkgconfig:$BUILD_PATH/lib64/pkgconfig::/usr/lib64/pkgconfig" ./configure \
     --prefix="$BUILD_PATH" \
     --pkg-config-flags="--static" \
     --extra-cflags="-I$BUILD_PATH/include" \
