@@ -135,7 +135,7 @@ installYasm()
 
     if [[ ! -d "yasm-$VERSION_YASM" ]]; then
         echo "    - Téléchargement Yasm $VERSION_YASM"
-        curl -O -L "http://www.tortall.net/projects/yasm/releases/yasm-$VERSION_YASM.tar.gz"
+        curl -O -L "https://www.tortall.net/projects/yasm/releases/yasm-$VERSION_YASM.tar.gz"
         tar xzvf "yasm-$VERSION_YASM.tar.gz"
     else
         echo "    - Yasm déjà téléchargé"
@@ -284,7 +284,7 @@ installSrt()
         git clone --depth 1 https://github.com/Haivision/srt.git
         echo "    - Téléchargement libsrt"
     else
-        cd srt && git pull && cd ..
+        (cd srt && git pull)
     fi
 
     if [[ ! -f "$BUILD_PATH/lib64/libsrt.a" ]]; then
@@ -319,7 +319,7 @@ enableVaapi()
 
 disableVaapi()
 {
-    echo "  - enableVaapi"
+    echo "  - disableVaapi"
     FFMPEG_ENABLE="${FFMPEG_ENABLE} --disable-vaapi"
 }
 
@@ -334,7 +334,7 @@ enableVulkan()
 
 disableVulkan()
 {
-    echo "  - enableVulkan"
+    echo "  - disableVulkan"
     FFMPEG_ENABLE="${FFMPEG_ENABLE} --disable-vulkan"
 }
 
@@ -350,7 +350,7 @@ installLibSDL2()
 
     if [[ ! -d "SDL2-$VERSION_SDL2" ]]; then
         echo "  - Téléchargement libSDL2"
-        curl -O -L "http://www.libsdl.org/release/SDL2-${VERSION_SDL2}.tar.gz" && \
+        curl -O -L "https://www.libsdl.org/release/SDL2-${VERSION_SDL2}.tar.gz" && \
         tar fvxz "SDL2-${VERSION_SDL2}.tar.gz" && \
         rm "SDL2-${VERSION_SDL2}.tar.gz"
     else
@@ -439,6 +439,7 @@ installLibX265()
 installLibVpx()
 {
     echo "  - installLibVpx"
+    cd "$SRC_PATH" || return
 
     # surement ...
     if [[ "$OS" == "darwin" ]]; then
@@ -448,8 +449,8 @@ installLibVpx()
     else
         git -C libvpx pull 2> /dev/null || git clone --depth 1 https://chromium.googlesource.com/webm/libvpx.git && \
         cd libvpx && \
-        ./configure --prefix="$BUILD_PATH" --disable-examples --disable-unit-tests --enable-vp9-highbitdepth --as=yasm && \
-        make && \
+        PATH="$BIN_PATH:$PATH" ./configure --prefix="$BUILD_PATH" --disable-examples --disable-unit-tests --enable-vp9-highbitdepth --as=yasm && \
+        PATH="$BIN_PATH:$PATH" make -j "${CPU_COUNT}" && \
         make install
         #echo "LibVpx non implémenté pour cet OS"
         #exit 1
