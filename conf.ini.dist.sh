@@ -18,7 +18,7 @@ export ENABLE_VAAPI=0
 export ENABLE_VULKAN=0
 
 export VERSION_SDL2="2.30.7"    # https://www.libsdl.org/release/
-export VERSION_NASM="2.16.03"   # https://www.nasm.us/pub/nasm/releasebuilds/ (2.16.01 max pour Alma9)
+export VERSION_NASM="2.16.03"   # https://www.nasm.us/pub/nasm/releasebuilds/ (2.16.02 max pour AlmaLinux9)
 export VERSION_YASM="1.3.0"     # https://www.tortall.net/projects/yasm/releases
 export VERSION_MP3LAME="3.100"  # https://sourceforge.net/projects/lame/files/lame/
 export VERSION_FDKAAC="master"  #
