@@ -37,14 +37,14 @@ puis
 
 Les binaires statiques sont écrits dans `./bin`.
 
-## Debian trixie 13.7
+## Debian trixie 13.8
 
 Prérequis `docker` activé (sauf si compilation dans l'environnement cible).
 
 Compilation dans un conteneur `Docker`. On récupère les binaires statiques dans `./bin` sur le système hôte `MacOS`.
 
 ```bash
-docker run --rm --mount type=bind,source=$(pwd),target=/app -w /app -it debian:13.7 ./run.sh
+docker run --rm --mount type=bind,source=$(pwd),target=/app -w /app -it debian:13.8 ./run.sh
 ```
 
 ## AlmaLinux 10.3
@@ -54,7 +54,7 @@ Prérequis `docker` activé (sauf si compilation dans l'environnement cible).
 Compilation dans un conteneur `Docker`. On récupère les binaires statiques dans `./bin` sur le système hôte `MacOS`.
 
 ```bash
-docker run --rm --mount type=bind,source=$(pwd),target=/app -w /app -it almalinux:10.2 ./run.sh
+docker run --rm --mount type=bind,source=$(pwd),target=/app -w /app -it almalinux:10.3 ./run.sh
 ```
 
 ## Ressources
